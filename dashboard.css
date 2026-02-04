@@ -1,0 +1,168 @@
+body {
+    margin: 0;
+    font-family: Poppins, Arial, sans-serif;
+    background: linear-gradient(135deg, #0a2342, #1d4e89);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 0;
+    color: #fff;
+}
+
+.container {
+    width: 1000px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    align-items:center;
+}
+.header h1 {
+    margin:0;
+    font-size:28px;
+    font-weight:600;
+}
+.badge {
+    background:#1abc9c;
+    padding:6px 14px;
+    border-radius:20px;
+    font-weight:600;
+    color:#fff;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(8px);
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+.grid div {
+    display:flex;
+    flex-direction:column;
+}
+label {
+    margin-bottom:4px;
+    font-weight:600;
+    font-size:14px;
+}
+
+input, select {
+    padding:12px;
+    border-radius:6px;
+    border:none;
+    font-size:14px;
+    background: rgba(255,255,255,0.1);
+    color:#fff;
+}
+input::placeholder {
+    color: #ddd;
+}
+
+button, .btn {
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+    color:#fff;
+    background:#1abc9c;
+    transition:0.3s;
+}
+button:hover, .btn:hover {
+    background:#159a80;
+}
+
+.status, .message {
+    margin-top:8px;
+    min-height:18px;
+    font-size:14px;
+}
+
+.tabel {
+    display:none;
+}
+
+h2 { margin-bottom:15px; color:#fff; }
+h4 { margin-top:20px; margin-bottom:10px; color:#ddd; font-weight:600; }
+
+select#tabelSelect {
+    width:100%;
+    font-size:14px;
+    padding:12px;
+    border-radius:6px;
+    border:none;
+    background: rgba(255,255,255,0.1);
+    color:#fff;
+    margin-bottom:10px;
+}
+select#tabelSelect option {
+    background: #0a2342;
+    color:#fff;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.85rem;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #ccc;
+    padding: 4px 6px;
+    text-align: center;
+}
+
+.data-table th {
+    background: #222;
+    color: white;
+    font-size: 0.8rem;
+}
+
+.card {
+    overflow: auto;
+}
+
+select option {
+    color: #000;         
+    background-color: #fff;
+}
+
+.view {
+    display: none;
+}
+
+.badge.operator {
+    background: #3498db;
+}
+
+.stats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.stats li {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #eee;
+}
+.stats span {
+    font-weight: 700;
+    color: #1abc9c;
+}

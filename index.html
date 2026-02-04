@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="delivery-car.png" alt="logo">
+        <h1>FastCourier</h1>
+        <p>Rapid. Sigur. Oriunde.</p>
+    </div>
+
+    <div class="form-wrapper">
+
+        <div class="tabs">
+            <button id="loginTab" class="active">Login</button>
+            <button id="registerTab">Creare cont</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="form active">
+            <input type="text" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Parolă" required>
+            <button type="submit" class="btn primary">Autentificare</button>
+            <p id="loginMessage" class="message"></p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="form">
+            <input type="text" id="regUsername" placeholder="Nume utilizator" required>
+            <input type="text" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Parolă" required>
+            <button type="submit" class="btn secondary">Creează cont</button>
+            <p id="registerMessage" class="message"></p>
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

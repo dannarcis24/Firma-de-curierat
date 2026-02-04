@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - FastCourier</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <small id="adminName">Bine ai venit, Admin!</small>
+    </div>
+    <span class="badge">ADMIN</span>
+
+    <button id="logoutBtn" class="btn logout">LOG OUT</button>
+</div>
+
+<!-- SELECT TABEL -->
+<div class="card">
+    <select id="tabelSelect" onchange="schimbaTabel()">
+        <option value="curieri">Curieri</option>
+        <option value="depozite">Depozite</option>
+        <option value="masini">Mașini</option>
+    </select>
+</div>
+
+<!-- ================= CURIERI ================= -->
+<div class="card tabel" id="curieri">
+<h2>Curieri</h2>
+
+<h4>Lista curieri</h4>
+<table class="data-table" id="curieriTable">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>CNP</th>
+            <th>Telefon</th>
+            <th>Data nașterii</th>
+            <th>Data angajării</th>
+            <th>Zonă activitate</th>
+            <th>Adresă</th>
+            <th>Depozit</th>
+        </tr>
+    </thead>
+    <tbody id="curieriTableBody"></tbody>
+</table>
+<div class="status" id="curieriTableStatus"></div>
+<hr>
+
+<h4>Adăugare</h4>
+<div class="grid">
+    <div><label>Nume</label><input id="c_nume" placeholder="Ex: Popescu"></div>
+    <div><label>Prenume</label><input id="c_prenume" placeholder="Ex: Ion"></div>
+    <div><label>CNP</label><input id="c_cnp" placeholder="13 cifre"></div>
+    <div><label>Telefon</label><input id="c_tel" placeholder="Ex: 0712345678"></div>
+    <div><label>Data nașterii</label><input type="date" id="c_nastere"></div>
+    <div><label>Data angajării</label><input type="date" id="c_angajare"></div>
+    <div><label>Zonă activitate</label><input id="c_zona" placeholder="Ex: Nord"></div>
+    <div><label>Județ</label><input id="c_judet" placeholder="Ex: Cluj"></div>
+    <div><label>Oraș</label><input id="c_oras" placeholder="Ex: Cluj-Napoca"></div>
+    <div><label>Cod poștal</label><input id="c_cod" placeholder="Ex: 400001"></div>
+    <div><label>Stradă</label><input id="c_strada" placeholder="Ex: Str. Principală"></div>
+    <div><label>Număr</label><input type="number" id="c_numar" placeholder="Ex: 12"></div>
+    <div><label>Depozit</label><input id="c_depozit" placeholder="Nume depozit"></div>
+</div>
+<button onclick="addCurier()">Adaugă curier</button>
+<div class="status" id="curierAddStatus"></div>
+
+<hr>
+<h4>Modificare</h4>
+<div class="grid">
+    <div><label>Nume</label><input id="mc_nume" placeholder="Ex: Popescu"></div>
+    <div><label>Prenume</label><input id="mc_prenume" placeholder="Ex: Ion"></div>
+</div>
+<button onclick="findCurier()">Caută curier</button>
+<div class="status" id="curierFindStatus"></div>
+
+<div class="grid" style="margin-top: 1em;">
+    <div><label>Nume</label><input id="mc_nume_edit" placeholder="Ex: Popescu"></div>
+    <div><label>Prenume</label><input id="mc_prenume_edit" placeholder="Ex: Ion"></div>
+    <div><label>CNP</label><input id="mc_cnp" placeholder="13 cifre"></div>
+    <div><label>Telefon</label><input id="mc_tel" placeholder="Ex: 0712345678"></div>
+    <div><label>Data nașterii</label><input type="date" id="mc_nastere"></div>
+    <div><label>Data angajării</label><input type="date" id="mc_angajare"></div>
+    <div><label>Zonă activitate</label><input id="mc_zona" placeholder="Ex: Nord"></div>
+    <div><label>Județ</label><input id="mc_judet" placeholder="Ex: Cluj"></div>
+    <div><label>Oraș</label><input id="mc_oras" placeholder="Ex: Cluj-Napoca"></div>
+    <div><label>Cod poștal</label><input id="mc_cod" placeholder="Ex: 400001"></div>
+    <div><label>Stradă</label><input id="mc_strada" placeholder="Ex: Str. Principală"></div>
+    <div><label>Număr</label><input type="number" id="mc_numar" placeholder="Ex: 12"></div>
+    <div><label>Depozit</label><input id="mc_depozit" placeholder="Nume depozit existent"></div>
+</div>
+
+<button onclick="updateCurier()" style="margin-top: 1em;">Modifică curier</button>
+<div class="status" id="curierUpdateStatus"></div>
+
+<hr>
+<h4>Ștergere cu redirecționare comenzi</h4>
+<div class="grid">
+    <div><label>Curier de șters - Nume</label><input id="redir_del_nume" placeholder="Ex: Popescu"></div>
+    <div><label>Curier de șters - Prenume</label><input id="redir_del_prenume" placeholder="Ex: Ion"></div>
+    <div><label>Curier redirecționat - Nume</label><input id="redir_to_nume" placeholder="Ex: Ionescu"></div>
+    <div><label>Curier redirecționat - Prenume</label><input id="redir_to_prenume" placeholder="Ex: Andrei"></div>
+</div>
+<button onclick="deleteCurierRedirect()">Șterge cu redirecționare</button>
+<div class="status" id="curierDelStatus"></div>
+</div>
+
+<!-- ================= DEPOZITE ================= -->
+<div class="card tabel" id="depozite">
+<h2>Depozite</h2>
+
+<H4>Lista depozite</h4>
+<table class="data-table" id="depoziteTable">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Capacitate</th>
+            <th>Status</th>
+            <th>Adresă</th>
+        </tr>
+    </thead>
+    <tbody id="depoziteTableBody"></tbody>
+</table>
+<div class="status" id="depozitTableStatus"></div>
+<hr>
+
+<h4>Adăugare</h4>
+<div class="grid">
+    <div><label>Nume depozit</label><input id="d_nume" placeholder="Ex: Depozit Nord"></div>
+    <div><label>Capacitate</label><input type="number" id="d_cap" placeholder="Ex: 50"></div>
+    <div><label>Status</label>
+    <select id="d_status">
+        <option>DESCHIS</option>
+        <option>IN RENOVARE</option>
+        <option>INCHIS</option>
+    </select></div>
+    <div><label>Județ</label><input id="d_judet" placeholder="Ex: Cluj"></div>
+    <div><label>Oraș</label><input id="d_oras" placeholder="Ex: Cluj-Napoca"></div>
+    <div><label>Cod poștal</label><input id="d_cod" placeholder="Ex: 400001"></div>
+    <div><label>Stradă</label><input id="d_strada" placeholder="Ex: Str. Principală"></div>
+    <div><label>Număr</label><input type="number" id="d_numar" placeholder="Ex: 12"></div>
+    </div>
+<button onclick="addDepozit()">Adaugă depozit</button>
+<div class="status" id="depozitAddStatus"></div>
+
+<hr>
+<h4>Modificare</h4>
+<div class="grid">
+    <div><label>Nume depozit</label><input id="md_nume" placeholder="Ex: Depozit Nord"></div>
+</div>
+<button onclick="findDepozit()">Caută depozit</button>
+<div class="status" id="depozitFindStatus"></div>
+
+<div class="grid" style="margin-top: 1em;">
+    <div><label>Nume depozit</label><input id="md_nume_edit" placeholder="Ex: Depozit Nord"></div>
+    <div><label>Capacitate</label><input type="number" id="md_cap" placeholder="Ex: 50"></div>
+    <div><label>Status</label>
+        <select id="md_status">
+            <option>DESCHIS</option>
+            <option>IN RENOVARE</option>
+            <option>INCHIS</option>
+        </select>
+    </div>
+    <div><label>Județ</label><input id="md_judet" placeholder="Ex: Cluj"></div>
+    <div><label>Oraș</label><input id="md_oras" placeholder="Ex: Cluj-Napoca"></div>
+    <div><label>Cod poștal</label><input id="md_cod" placeholder="Ex: 400001"></div>
+    <div><label>Stradă</label><input id="md_strada" placeholder="Ex: Str. Principală"></div>
+    <div><label>Număr</label><input type="number" id="md_numar" placeholder="Ex: 12"></div>
+</div>
+
+<button onclick="updateDepozit()" style="margin-top: 1em;">Modifică depozit</button>
+<div class="status" id="depozitUpdateStatus"></div>
+
+<hr>
+<h4>Ștergere depozit cu redirecționare curieri</h4>
+<div class="grid">
+    <div><label>Depozit de șters</label><input id="redir_del_dep" placeholder="Ex: Depozit Nord"></div>
+    <div><label>Depozit țintă pentru curieri</label><input id="redir_to_dep" placeholder="Ex: Depozit Sud"></div>
+</div>
+<button onclick="deleteDepozitRedirect()">Șterge cu redirecționare</button>
+<div class="status" id="depozitDelStatus"></div>
+</div>
+
+<!-- ================= MAȘINI ================= -->
+<div class="card tabel" id="masini">
+<h2>Mașini</h2>
+
+<h4>Lista mașini</h4>
+<table class="data-table" id="depoziteTable">
+    <thead>
+        <tr>
+            <th>Marcă</th>
+            <th>Capacitate</th>
+            <th>An fabricație</th>
+            <th>Nr. înmatriculare</th>
+        </tr>
+    </thead>
+    <tbody id="masiniTableBody">
+    </tbody>
+</table>
+<div class="status" id="masinaTableStatus"></div>
+
+<h4>Adăugare</h4>
+<div class="grid">
+<div><label>Marcă</label><input id="m_marca" placeholder="Ex: Dacia"></div>
+<div><label>Capacitate</label><input type="number" id="m_cap" placeholder="Ex: 1000"></div>
+<div><label>An fabricație</label><input type="number" id="m_an" placeholder="Ex: 2020"></div>
+<div><label>Nr. înmatriculare</label><input id="m_nr" placeholder="Ex: CJ123ABC"></div>
+</div>
+<button onclick="addMasina()">Adaugă mașină</button>
+<div class="status" id="masinaAddStatus"></div>
+
+<hr>
+<h4>Modificare mașină</h4>
+<div class="grid">
+    <div><label>Număr înmatriculare</label><input id="mm_nr" placeholder="Ex: CJ123ABC"></div>
+</div>
+<button onclick="findMasina()">Caută mașină</button>
+<div class="status" id="masinaFindStatus"></div>
+
+<div class="grid" style="margin-top: 1em;">
+    <div><label>Marcă</label><input id="mm_marca" placeholder="Ex: Dacia"></div>
+    <div><label>Capacitate</label><input type="number" id="mm_cap" placeholder="Ex: 1000"></div>
+    <div><label>An fabricație</label><input type="number" id="mm_an" placeholder="Ex: 2020"></div>
+    <div><label>Nr. înmatriculare</label><input id="mm_nr_edit" placeholder="Ex: CJ123ABC"></div>
+</div>
+<button onclick="updateMasina()" style="margin-top: 1em;">Modifică mașină</button>
+<div class="status" id="masinaUpdateStatus"></div>
+
+
+<hr>
+<h4>Ștergere mașină cu redirecționare în Orar</h4>
+<div class="grid">
+    <div><label>Mașină de șters (nr. înmatriculare)</label><input id="redir_del_masina" placeholder="Ex: AG76RFD"></div>
+    <div><label>Mașină țintă pentru Orar</label><input id="redir_to_masina" placeholder="Ex: CJ12ABC"></div>
+</div>
+<button onclick="deleteMasinaRedirect()">Șterge cu redirecționare</button>
+<div class="status" id="masinaDelStatus"></div>
+</div>
+
+<script src="admin._operations.js"></script>
+</body>
+</html>

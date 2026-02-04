@@ -1,0 +1,114 @@
+body {
+    margin: 0;
+    font-family: Poppins, Arial, sans-serif;
+    background: linear-gradient(135deg, #0a2342, #1d4e89);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+}
+
+.container {
+    width: 380px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logo img {
+    width: 80px;
+    filter: brightness(0) invert(1);
+}
+
+.logo h1 {
+    margin: 10px 0 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.logo p {
+    margin: 5px 0 20px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.form-wrapper {
+    margin-top: 10px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.tabs button {
+    width: 50%;
+    padding: 10px;
+    border: none;
+    background: none;
+    color: #ddd;
+    font-size: 16px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.tabs button.active {
+    color: #fff;
+    border-bottom: 2px solid #1abc9c;
+}
+
+.form {
+    display: none;
+    flex-direction: column;
+}
+
+.form.active {
+    display: flex;
+}
+
+.form input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.btn {
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: #1abc9c;
+}
+
+.btn.primary:hover {
+    background: #159a80;
+}
+
+.btn.secondary {
+    background: #1abc9c;
+}
+
+.btn.secondary:hover {
+    background: #159a80;
+}
+
+.message {
+    min-height: 20px;
+    margin-top: 5px;
+    font-size: 14px;
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Operator Dashboard - FastCourier</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>Operator Dashboard</h1>
+            <small id="operatorName">Bine ai venit, Operator!</small>
+        </div>
+        <span class="badge operator">OPERATOR</span>
+
+        <button id="logoutBtn" class="btn logout">LOG OUT</button>
+    </div>
+
+    <!-- SELECT VIEW -->
+    <div class="card">
+        <label for="viewSelect">Selectează vizualizare:</label>
+        <select id="viewSelect" onchange="schimbaView()">
+            <option value="comenzi">Comenzi</option>
+            <option value="curieri">Curieri</option>
+            <option value="depozite">Depozite</option>
+            <option value="statistici">Statistici</option>
+        </select>
+    </div>
+
+    <!-- ================= COMENZI ================= -->
+    <div class="card view" id="comenzi">
+        <h2>Comenzi</h2>
+
+        <h3>Comenzi asociate statusurilor</h3>
+        <div class="filters">
+            <input type="text" id="filterClientNume" placeholder="Caută după nume client...">
+            <input type="text" id="filterClientPrenume" placeholder="Caută după prenume client...">
+            <select id="filterStatus">
+                <option value="">Toate statusurile</option>
+                <option value="PROCESATA">Procesata</option>
+                <option value="IN TRANZIT">In Tranzit</option>
+                <option value="IN DEPOZIT">In Depozit</option>
+                <option value="LIVRATA">Livrata</option>
+                <option value="REFUZATA">Refuzata</option>
+                <option value="ANULATA">Anulata</option>
+                <option value="RETURNATA">Returnata</option>
+            </select>
+            <button class="btn" onclick="filtreazaComenzi()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Nume client</th>
+                <th>Prenume client</th>
+                <th>Status</th>
+                <th>Data preluare</th>
+                <th>Nr. colete</th>
+                <th>Suma totală (RON)</th>
+                <th>Curier</th>
+            </tr>
+            </thead>
+            <tbody id="comenziBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Colete preluate de curieri</h3>
+        <div class="filters">
+            <select id="filterDimensiuneColet">
+                <option value="">Toate dimensiunile</option>
+                <option value="MIC">Mic</option>
+                <option value="MEDIU">Mediu</option>
+                <option value="MARE">Mare</option>
+            </select>
+            <button class="btn" onclick="incarcaColete()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Dimensiune</th>
+                <th>Greutate (kg)</th>
+                <th>Sumă (RON)</th>
+                <th>Adresă destinație</th>
+                <th>Curier</th>
+            </tr>
+            </thead>
+            <tbody id="coleteBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Plăți asociate comenzilor</h3>
+        <div class="filters">
+            <select id="filterStatusPlata">
+                <option value="">Toate statusurile</option>
+                <option value="NEPLATITA">Neplătită</option>
+                <option value="IN ASTEPTARE">În așteptare</option>
+                <option value="PLATITA PARTIAL">Plătită parțial</option>
+                <option value="PLATITA">Plătită</option>
+                <option value="RETURNATA">Returnată</option>
+                <option value="ANULATA">Anulată</option>
+            </select>
+            <button class="btn" onclick="filtreazaPlati()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Sumă (RON)</th>
+                    <th>Metodă</th>
+                    <th>Data achitării</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="platiBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Clienți cu restanțe la plată</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume</th>
+                    <th>Prenume</th>
+                    <th>Email</th>
+                    <th>Telefon</th>
+                </tr>
+            </thead>
+            <tbody id="clientiRestanteBody"></tbody>
+        </table>
+
+    </div>
+
+    <!-- ================= CURIERI ================= -->
+    <div class="card view" id="curieri">
+        <h2>Curieri</h2>
+
+        <h3>Curieri dintr-o zona</h3>
+        <div class="filters">
+            <input type="text" id="filterNume" placeholder="Caută după nume...">
+            <input type="text" id="filterPrenume" placeholder="Caută după prenume...">
+            <select id="filterZona">
+            </select>
+            <button class="btn" onclick="filtreazaCurieri()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Nume</th>
+                <th>Prenume</th>
+                <th>Telefon</th>
+                <th>Data angajării</th>
+                <th>Zonă</th>
+                <th>Adresa</th>
+                <th>Depozit</th>
+            </tr>
+            </thead>
+            <tbody id="curieriBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Curieri activi într-o perioadă</h3>
+        <div class="filters">
+            <input type="date" id="filterDataStart"> -
+            <input type="date" id="filterDataEnd">
+            <button class="btn" onclick="filtreazaCurieriActivi()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume</th>
+                    <th>Prenume</th>
+                    <th>Telefon</th>
+                    <th>Data angajării</th>
+                    <th>Zonă</th>
+                    <th>Adresa</th>
+                </tr>
+            </thead>
+            <tbody id="curieriActiviBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Curieri cu performanță peste medie</h3>
+        <select id="filterZona1"></select>
+                <button class="btn" onclick="filtreazaCurieriMediu()">Aplică filtre</button>
+            
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nume</th>
+                        <th>Prenume</th>
+                        <th>Total Încasat</th>
+                        <th>Telefon</th>
+                        <th>Zona</th> </tr>
+                </thead>
+                <tbody id="curieriPesteMedieBody"></tbody>
+            </table>
+    </div>
+
+    <!-- ================= DEPOZITE ================= -->
+    <div class="card view" id="depozite">
+        <h2>Depozite</h2>
+
+        <h3>Depozite disponibile</h3>
+        <div class="filters">
+            <select id="filterStatusDepozit">
+                <option value="TOATE">Toate statusurile</option>
+                <option value="DESCHIS">Deschise</option>
+                <option value="IN RENOVARE">În renovere</option>
+                <option value="INCHIS">Închise</option>
+            </select>
+            <button class="btn" onclick="filtreazaDepozite()">Aplică filtre</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume depozit</th>
+                    <th>Capacitate</th>
+                    <th>Adresă</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="depoziteBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Depozitele cu cele mai multe colete</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume depozit</th>
+                    <th>Număr colete</th>
+                </tr>
+            </thead>
+            <tbody id="depoziteMulteColeteBody"></tbody>
+        </table>
+
+        <hr>
+
+        <h3>Depozitele cu cea mai mare valoare totală a coletelor în tranzit</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nume depozit</th>
+                    <th>Număr colete</th>
+                    <th>Valoare totală (RON)</th>
+                </tr>
+            </thead>
+            <tbody id="depoziteValoareMaxBody"></tbody>
+        </table>
+    </div>
+
+    <!-- ================= STATISTICI ================= -->
+    <div class="card view" id="statistici">
+        <h2>Statistici rapide</h2>
+
+        <ul class="stats">
+            <li>Total comenzi: <span id="stat_total">0</span></li>
+            <li>Comenzi livrate: <span id="stat_livrate">0</span></li>
+            <li>Comenzi în curs: <span id="stat_curs">0</span></li>
+            <li>Curieri activi: <span id="stat_curieri">0</span></li>
+            <li>Total masini: <span id="stat_masini">0</span></li>
+        </ul>
+    </div>
+
+</div>
+
+<script src="operator_operations.js"></script>
+</body>
+</html>
